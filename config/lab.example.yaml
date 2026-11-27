@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+# Modèle de configuration du lab pour ctm-qualif (phase 1).
+#
+# Copier ce fichier en « config/lab.yaml » (non versionné) puis adapter les valeurs.
+# Ce fichier ne contient JAMAIS de secret : les mots de passe vont dans .env (CLAUDE.md §10).
+#
+# Pour l'instant, seule la section `ctm` est utilisée. Les sections des phases suivantes
+# (ssh, hypervisors, upgrade_archives…) seront ajoutées plus tard.
+# ---------------------------------------------------------------------------
+
+ctm:
+  # Compte admin utilisé pour toutes les requêtes de l'API CTM.
+  admin_username: admin
+
+  # Faut-il vérifier le certificat HTTPS du CTM ?
+  #   false -> pas de vérification TLS (lab/test) : un unique avertissement est affiché.
+  #   true  -> vérification activée ; renseigner alors `ca_bundle` si besoin.
+  verify_tls: false
+
+  # Chemin vers un bundle d'autorité de certification (CA), utilisé uniquement si
+  # verify_tls vaut true. Laisser `null` pour utiliser le magasin de certificats système.
+  ca_bundle: null
+
+  # Timeout (en secondes) appliqué à CHAQUE requête HTTP vers le CTM.
+  # Valeur par défaut : 30 s (compromis entre réactivité et tolérance aux CTM lents).
+  request_timeout: 30

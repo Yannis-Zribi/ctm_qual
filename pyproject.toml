@@ -1,0 +1,49 @@
+[build-system]
+# Build backend standard, sans dépendance exotique : setuptools suffit largement
+# pour un paquet applicatif « src-layout » comme celui-ci.
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctm-qualif"
+version = "0.1.0"
+description = "Qualification automatisée des versions de Thales CipherTrust Manager (CTM)"
+readme = "README.md"
+requires-python = ">=3.11"
+
+# Dépendances d'exécution. On s'en tient strictement à la liste du prompt de phase 1 :
+# toute dépendance supplémentaire doit être justifiée et validée (CLAUDE.md §8).
+dependencies = [
+    "requests",        # client HTTP pour l'API REST du CTM
+    "pydantic>=2",     # validation de tout ce qui vient de l'extérieur (YAML, env)
+    "pyyaml",          # lecture des fichiers de configuration et de scénario
+    "typer",           # construction de la CLI (commandes check/seed/verify/cleanup)
+    "rich",            # affichage console (tableaux de résultats colorés)
+    "python-dotenv",   # chargement des secrets depuis un fichier .env
+]
+
+[project.optional-dependencies]
+# Outils de développement : tests + mock HTTP + lint/format.
+dev = [
+    "pytest",      # exécution des tests unitaires
+    "responses",   # mock des requêtes HTTP (aucun accès réseau dans les tests)
+    "ruff",        # formatage et lint
+]
+
+[project.scripts]
+# Point d'entrée de la CLI : la commande `qualif` appelle l'objet Typer `app`.
+qualif = "ctmqualif.cli:app"
+
+[tool.setuptools.packages.find]
+# Le code vit dans src/ (src-layout) : on indique à setuptools où chercher.
+where = ["src"]
+
+[tool.ruff]
+# Longueur de ligne imposée par CLAUDE.md §8.
+line-length = 100
+
+[tool.ruff.lint.per-file-ignores]
+# B008 déconseille les appels de fonction dans les valeurs par défaut des arguments.
+# C'est pourtant EXACTEMENT la façon dont Typer déclare ses options (typer.Option/Argument) :
+# la règle est donc un faux positif attendu, qu'on neutralise uniquement pour la CLI.
+"src/ctmqualif/cli.py" = ["B008"]

@@ -1,0 +1,15 @@
+# Environnement virtuel Python
+.venv/
+
+# Secrets (jamais versionnés — voir .env.example pour le modèle)
+.env
+
+# Sorties des runs (volumineuses et spécifiques à chaque exécution)
+runs/
+
+# Configuration réelle du lab (modèle : config/lab.example.yaml)
+config/lab.yaml
+
+# Caches et artefacts Python
+__pycache__/
+*.egg-info/

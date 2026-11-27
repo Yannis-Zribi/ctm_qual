@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# Scénario d'exemple : qualification mono-nœud (phase 1).
+#
+# Un scénario décrit QUOI tester sur QUELS nœuds. Pour la phase 1, il contient le nom,
+# la liste des nœuds et les cas d'usage à créer/vérifier. Les champs des phases suivantes
+# (hypervisor, topology, upgrade…) viendront plus tard.
+# ---------------------------------------------------------------------------
+
+# Nom du scénario. Sert aussi de nom de dossier dans runs/ (runs/exemple-mono/...).
+name: exemple-mono
+
+# Liste des nœuds CTM visés. En mono-nœud, il n'y en a qu'un.
+nodes:
+  - name: ctm-q1          # nom logique du nœud, affiché dans les résultats
+    host: 10.0.0.11       # IP ou FQDN du CTM (À ADAPTER à votre lab)
+
+# Cas d'usage à exécuter. Chaque entrée a un `type` (parmi les types enregistrés) et ses
+# paramètres. Tous les noms d'objets DOIVENT commencer par « qualif- » (garde-fou §10).
+usecases:
+  # Création d'un utilisateur de test et ajout à des groupes.
+  - type: user
+    username: qualif-alice   # nom de l'utilisateur (préfixe obligatoire)
+    groups: [Key Users]      # groupes auxquels l'ajouter (liste ; peut être vide : [])
+
+  # Création d'une clé AES-256 et test de chiffrement/déchiffrement.
+  - type: key
+    name: qualif-aes256      # nom de la clé (préfixe obligatoire)
+    algorithm: aes           # algorithme (défaut : aes)
+    size: 256                # taille en bits (défaut : 256)
+    check_crypto: true       # tester réellement chiffrement/déchiffrement (défaut : true)
